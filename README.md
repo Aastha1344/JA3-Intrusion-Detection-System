@@ -1,17 +1,13 @@
 # JA3 Intrusion Detection System
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" alt="Java 17"/>
-&#x20; \<img src="[https://img.shields.io/badge/Spring%20Boot-3.5.6-6DB33F?style=for-the-badge&logo=springboot&logoColor=white](https://img.shields.io/badge/Spring%20Boot-3.5.6-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white)" alt="Spring Boot"/>
-&#x20; \<img src="[https://img.shields.io/badge/MariaDB-Database-003545?style=for-the-badge&logo=mariadb&logoColor=white](https://img.shields.io/badge/MariaDB-Database-003545?style=for-the-badge\&logo=mariadb\&logoColor=white)" alt="MariaDB"/>
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript"/>
-&#x20; \<img src="[https://img.shields.io/badge/Chart.js-Visualization-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white](https://img.shields.io/badge/Chart.js-Visualization-FF6384?style=for-the-badge\&logo=chartdotjs\&logoColor=white)" alt="Chart.js"/>
-&#x20; \<img src="[https://img.shields.io/badge/Maven-Build%20Tool-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white](https://img.shields.io/badge/Maven-Build%20Tool-C71A36?style=for-the-badge\&logo=apachemaven\&logoColor=white)" alt="Maven"/>
-\</p>
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.6-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-Database-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Chart.js](https://img.shields.io/badge/Chart.js-Visualization-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Build%20Tool-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 
-\<p align="center">
-&#x20; A JA3 TLS fingerprint-based intrusion detection prototype featuring database-backed fingerprint identification, heuristic threat assessment, and a browser-based monitoring dashboard.
-\</p>
+*A JA3 TLS fingerprint-based intrusion detection prototype featuring database-backed fingerprint identification, heuristic threat assessment, and a browser-based monitoring dashboard.*
 
 ---
 
@@ -67,10 +63,10 @@ flowchart TD
 
 The current implementation uses a rule-based heuristic combining database lookup and repeated-hit frequency.
 
-| Condition                                    | Threat Level | Status  |
-| -------------------------------------------- | -----------: | ------- |
-| Fingerprint marked malicious in the database |            7 | WARNING |
-| Fingerprint not marked malicious             |          1–3 | OK      |
+| Condition | Threat Level | Status |
+|---|---:|---|
+| Fingerprint marked malicious in the database | 7 | WARNING |
+| Fingerprint not marked malicious | 1–3 | OK |
 
 The implemented scoring logic is:
 
@@ -89,17 +85,17 @@ Where:
 
 ## Technology Stack
 
-| Category              | Technologies               |
-| --------------------- | -------------------------- |
-| Programming Language  | Java 17                    |
-| Backend Framework     | Spring Boot 3.5.6          |
-| API Development       | Spring Web, REST APIs      |
-| Persistence           | Spring Data JPA, Hibernate |
-| Database              | MariaDB                    |
-| Frontend              | HTML5, CSS3, JavaScript    |
-| Data Visualisation    | Chart.js                   |
-| Build Tool            | Apache Maven               |
-| Database Connectivity | MariaDB JDBC Driver        |
+| Category | Technologies |
+|---|---|
+| Programming Language | Java 17 |
+| Backend Framework | Spring Boot 3.5.6 |
+| API Development | Spring Web, REST APIs |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MariaDB |
+| Frontend | HTML5, CSS3, JavaScript |
+| Data Visualisation | Chart.js |
+| Build Tool | Apache Maven |
+| Database Connectivity | MariaDB JDBC Driver |
 
 ## Project Structure
 
@@ -161,11 +157,11 @@ The application exposes the following REST endpoints:
 
 ### 1. Process a JA3 Fingerprint
 
-| Property | Details                                                    |
-| -------- | ---------------------------------------------------------- |
-| Method   | GET                                                        |
-| Endpoint | `/api/ja3/process/{ja3Hash}`                               |
-| Purpose  | Processes a fingerprint and generates a threat assessment. |
+| Property | Details |
+|---|---|
+| Method | GET |
+| Endpoint | `/api/ja3/process/{ja3Hash}` |
+| Purpose | Processes a fingerprint and generates a threat assessment. |
 
 Example:
 
@@ -175,11 +171,11 @@ GET http://localhost:8080/api/ja3/process/72a589da586844d7f0818ce684948eea
 
 ### 2. Retrieve the Latest Detection Result
 
-| Property | Details                                            |
-| -------- | -------------------------------------------------- |
-| Method   | GET                                                |
-| Endpoint | `/api/ja3/latest`                                  |
-| Purpose  | Retrieves the latest processed fingerprint result. |
+| Property | Details |
+|---|---|
+| Method | GET |
+| Endpoint | `/api/ja3/latest` |
+| Purpose | Retrieves the latest processed fingerprint result. |
 
 Example:
 
@@ -189,11 +185,11 @@ GET http://localhost:8080/api/ja3/latest
 
 ### 3. Retrieve Detection Event History
 
-| Property | Details                                                       |
-| -------- | ------------------------------------------------------------- |
-| Method   | GET                                                           |
-| Endpoint | `/api/ja3/logs`                                               |
-| Purpose  | Retrieves the recent event history maintained by the backend. |
+| Property | Details |
+|---|---|
+| Method | GET |
+| Endpoint | `/api/ja3/logs` |
+| Purpose | Retrieves the recent event history maintained by the backend. |
 
 Example:
 
@@ -223,13 +219,13 @@ The application uses a MariaDB database to maintain JA3 fingerprint records.
 
 ### Table: `ja3_fingerprints`
 
-| Column           | Description                                           |
-| ---------------- | ----------------------------------------------------- |
-| `id`             | Unique record identifier                              |
-| `ja3_hash`       | Stored JA3 fingerprint hash                           |
+| Column | Description |
+|---|---|
+| `id` | Unique record identifier |
+| `ja3_hash` | Stored JA3 fingerprint hash |
 | `malicious_flag` | Indicates whether the fingerprint is marked malicious |
-| `threat_level`   | Stored threat-level field                             |
-| `created_at`     | Record creation timestamp                             |
+| `threat_level` | Stored threat-level field |
+| `created_at` | Record creation timestamp |
 
 The `JA3Fingerprint` entity maps this table through Jakarta Persistence annotations, while `JA3FingerprintRepository` provides database access through Spring Data JPA.
 
@@ -326,15 +322,15 @@ http://localhost:8080/
 
 The monitoring interface includes:
 
-| Component                  | Function                                                                  |
-| -------------------------- | ------------------------------------------------------------------------- |
-| Latest Fingerprint Card    | Displays the most recently processed JA3 hash                             |
-| Hit Counter                | Displays the number of occurrences of the hash during the current runtime |
-| Threat Level               | Displays the calculated threat score                                      |
-| Status Indicator           | Displays the current assessment status                                    |
-| Traffic Feed               | Displays recent detection events                                          |
-| Threat Level Chart         | Visualises threat-level changes                                           |
-| Hits vs Threat Level Chart | Compares fingerprint hit frequency and threat level                       |
+| Component | Function |
+|---|---|
+| Latest Fingerprint Card | Displays the most recently processed JA3 hash |
+| Hit Counter | Displays the number of occurrences of the hash during the current runtime |
+| Threat Level | Displays the calculated threat score |
+| Status Indicator | Displays the current assessment status |
+| Traffic Feed | Displays recent detection events |
+| Threat Level Chart | Visualises threat-level changes |
+| Hits vs Threat Level Chart | Compares fingerprint hit frequency and threat level |
 
 The traffic simulator triggers processing requests every five seconds, while the dashboard periodically refreshes its displayed data.
 
@@ -358,4 +354,6 @@ This project was collaboratively developed by:
 
 ---
 
-\<p align="center">   \<strong>JA3 Intrusion Detection System\</strong>\<br/>   Exploring TLS fingerprint-based threat identification and security monitoring. \</p>
+**JA3 Intrusion Detection System**
+
+*Exploring TLS fingerprint-based threat identification and security monitoring.*
